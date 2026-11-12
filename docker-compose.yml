@@ -1,0 +1,45 @@
+# Local development stack: Spring Boot API + PostgreSQL.
+# Values come from a local .env file (copy .env.example to .env).
+# The fallbacks below are for local development only - never reuse them in AWS.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: store-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-storedb}
+      POSTGRES_USER: ${DB_USERNAME:-store_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local_dev_password}
+    ports:
+      - "${DB_HOST_PORT:-5432}:5432"
+    volumes:
+      - store-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: store-management-api:local
+    container_name: store-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-storedb}
+      DB_USERNAME: ${DB_USERNAME:-store_user}
+      DB_PASSWORD: ${DB_PASSWORD:-local_dev_password}
+      DB_SSL_MODE: disable
+      SWAGGER_ENABLED: "true"
+    ports:
+      - "${APP_HOST_PORT:-8080}:8080"
+
+volumes:
+  store-db-data:

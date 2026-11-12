@@ -1,0 +1,9 @@
+# Accepted risks for the Trivy scans in .github/workflows/devsecops.yml.
+# Every entry needs a reason; review this file whenever dependencies change.
+
+# spring-webmvc 6.2.x: fixed only in Spring Framework 7.0.9 (Spring Boot 4.x),
+# which is outside this project's required Spring Boot 3.x line.
+# Not exploitable here: the application does not use XsltView or any
+# view-based Server-Sent Events rendering (it only returns JSON via @RestController).
+CVE-2026-47884
+CVE-2026-47890

@@ -1,0 +1,26 @@
+# Build output and IDE files
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+
+# VCS / CI
+.git/
+.gitignore
+.github/
+
+# Local secrets and env files must never be baked into images
+.env
+.env.*
+*.pem
+*.key
+
+# Docs and local tooling not needed in the image
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore
+.mvn/
+mvnw
+mvnw.cmd
