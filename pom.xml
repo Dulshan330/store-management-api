@@ -12,7 +12,7 @@
 
     <groupId>com.store</groupId>
     <artifactId>store-management-api</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1-deployment-test</version>
     <name>store-management-api</name>
     <description>Store Management REST API (Products, Categories, Inventory)</description>
 

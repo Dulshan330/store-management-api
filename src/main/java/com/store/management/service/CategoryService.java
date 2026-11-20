@@ -44,7 +44,7 @@ public class CategoryService {
             throw new DuplicateResourceException("A category named '" + name + "' already exists");
         }
         Category saved = categoryRepository.saveAndFlush(CategoryMapper.toEntity(request));
-        log.info("Created category id={} name={} [deployment-test]", saved.getId(), saved.getName());
+        log.info("Created category id={} name={}", saved.getId(), saved.getName());
         return CategoryMapper.toResponse(saved);
     }
 
