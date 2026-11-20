@@ -340,3 +340,4 @@ Notes:
 7. **Health checks**: point an ALB target group health check at `/actuator/health` (expects HTTP 200). The container's own `HEALTHCHECK` also reports `unhealthy` if the database is unreachable.
 8. **Hardening**: set `SWAGGER_ENABLED=false` in production if the docs should not be public, keep the instance patched, and use CloudWatch for logs and metrics (for example with the `awslogs` Docker log driver).
 9. **Cost**: `t3.micro`/`t4g.micro` EC2 and `db.t3.micro`/`db.t4g.micro` RDS are enough for this assignment. Stop or delete the resources when finished.
+
