@@ -109,11 +109,13 @@ public class CategoryController {
         categoryService.delete(id);
     }
 
-    @GetMapping("/deployment-test")
+    @GetMapping("/test")
+    @Operation(summary = "List categories")
+    @ApiResponse(responseCode = "200", description = "Categories found")
     public Map<String, String> deploymentTest() {
         return Map.of(
-                "message", "New deployment is running",
-                "version", "deployment-test-v1"
+                "message", "New deployment is running"
         );
     }
+
 }
