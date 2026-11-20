@@ -28,7 +28,6 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping(value = "/api/categories", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -108,14 +107,4 @@ public class CategoryController {
     public void delete(@PathVariable Long id) {
         categoryService.delete(id);
     }
-
-    @GetMapping("/test")
-    @Operation(summary = "List categories")
-    @ApiResponse(responseCode = "200", description = "Categories found")
-    public Map<String, String> deploymentTest() {
-        return Map.of(
-                "message", "New deployment is running"
-        );
-    }
-
 }
