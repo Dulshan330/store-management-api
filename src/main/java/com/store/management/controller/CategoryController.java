@@ -30,7 +30,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = "/api/categories", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/categories-updated", produces = MediaType.APPLICATION_JSON_VALUE)
 @Tag(name = "Categories", description = "Category management")
 public class CategoryController {
 
